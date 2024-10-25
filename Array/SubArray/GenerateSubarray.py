@@ -30,8 +30,39 @@ class SubArray:
                     else:
                         j+=1
 
-    def print_subarrays_(self):
-        print("")
+    def _subacrossmiddle(self, arr, mid, left, right):
+            for i in range(left, mid + 1):
+                for j in range(mid + 1, right + 1):
+                    
+                        subarray = arr[i:j+1]
+                        
+                        print(subarray)
+    
+    def _sub_div_conquer_helper(self,arr,low,high):
+         
+        if low == high:
+            print([arr[low]])
+            return
+        
+        mid = (high + low)//2
+
+
+        self._sub_div_conquer_helper(arr,low,mid)
+        self._sub_div_conquer_helper(arr,mid+1,high)
+        self._subacrossmiddle(arr,mid,low,high)
+
+
+
+
+
+    def print_subarrays_div_conquer(self):
+         
+        self._sub_div_conquer_helper(self.arr,0,len(self.arr)-1)
+         
+          
+        
+        
+
 
 
 sub = SubArray([1,2,3,4,5])
@@ -39,4 +70,5 @@ sub.print_subarrays()
 print("------------------")
 sub.print_subarrays_n_windows()
 print("------------------")
+sub.print_subarrays_div_conquer()
 
