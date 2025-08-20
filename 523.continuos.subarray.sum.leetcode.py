@@ -45,7 +45,7 @@ class Solution:
     
     """ Prefix + HashMap aproach """
 
-    def checkSubarraySum(self, nums: List[int], k: int) -> bool:
+    def checkSubarraySumCopy(self, nums: List[int], k: int) -> bool:
         n = len(nums)    
         prefix = [0] * (n + 1)
         prefix[-1] = 0
@@ -64,9 +64,27 @@ class Solution:
 
         return False
     
+    def checkSubarraySum(self, nums: List[int], k: int) -> bool:
+        
+        prefix_mod_map = {0:-1}
+        prefix_mod_arr = [0] * (len(nums)+1)
 
-nums = [23,2,4,6,7]
-k = 6
+        for i in range(len(nums)):
+            prefixmod = (prefix_mod_arr[i-1] + nums[i]) % k 
+            prefix_mod_arr[i] = prefixmod
+
+            if prefixmod in prefix_mod_map and i - prefix_mod_map[prefixmod] > 1:
+                return True
+            
+            if prefixmod not in prefix_mod_map:
+                prefix_mod_map[prefixmod] = i
+
+             
+        return False
+    
+
+nums = [5,0,0,0]
+k = 3
 
 sol = Solution()
 res = sol.checkSubarraySum(nums,k)

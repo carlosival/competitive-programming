@@ -1,5 +1,15 @@
 
-// Asuming that the graph is ACD and represented as adjList [[1,2],[2,3],[],[]] where index himself is the vert
+
+class TopologicalSort:
+
+   def topo_sort(g):
+      ...
+
+   def topo_sort_khan(g):
+      ...
+
+
+// Asuming that the graph is ADG and represented as adjList [[1,2],[2,3],[],[]] where index himself is the vert
 function topoSort(graph){
  const topOrder = [] 
  const visited = new Set()

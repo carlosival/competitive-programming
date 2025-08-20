@@ -86,33 +86,32 @@ class KMP:
                 
         return  lps                
 
-    # Tengo seria dudas sobre esta implementacion
-    def lpsv2(self, pattern: str) -> List:
+    def lps_r(self, pattern:str) -> List:
+        
+        n = len(pattern)
+        lps = [0] * n
 
-        lps = [0 for _ in range(len(pattern))] 
+        beggin_sufix = 1
+        end_prefix = 0
+  
+        while(beggin_sufix < n):
+             
+            if pattern[end_prefix] == pattern[beggin_sufix]:
 
-        for idx, letter in enumerate(pattern[1::1]):
-            prev_idx = idx-1
-            prev_letter = [prev_idx]
+                lps[beggin_sufix] = end_prefix + 1
+                
+                beggin_sufix+=1
+                end_prefix+=1 
 
-            # There are two cases prefix end and suffix start match and don't match 
+            elif end_prefix == 0:
+                lps[beggin_sufix] = 0
+                beggin_sufix+=1
+            
+            else:
+                end_prefix = lps[end_prefix - 1]  
+               
 
-            # No match case
-            while(prev_idx > 0 and prev_letter != letter):
-                 
-                # Backtrack to end of next prefix
-                prev_idx = pattern[prev_idx -1 ] # I don't fully figure out this line
-                 
-                 
-
-            # Match case
-            if prev_letter == letter:
-               #Increase the prefix length,  because for cycle take care of increase idx wich is the start of suffix length
-               lps[i] = j +1
-
-
-         
-        return lps      
+        return lps
 
 
     def kmp(self, word, pattern):
@@ -138,6 +137,10 @@ class KMP:
              
          
         return  idx_pattern == len(pattern)
+
+
+# case to explain bactracking "aabaaaab" 
+# case to explain LPS principe and resume pattern matching after a fail "wdsgwdsgz"
 
 kmp = KMP()
 pattern = "ll"

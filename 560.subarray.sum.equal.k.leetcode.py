@@ -1,7 +1,9 @@
 from typing import List
 
 class Solution:
-    def subarraySum(self, nums: List[int], k: int) -> int:
+
+
+    def subarraySum1(self, nums: List[int], k: int) -> int:
         n = len(nums)
         prefix = [0]* (n+1)
         prefix[-1] = 0
@@ -25,8 +27,9 @@ class Solution:
 sol = Solution()
 
 nums = [1,-1,0]
-
+nums1 = [1,1,1]
+k1 = 2
 k = 0
 
-res = sol.subarraySum(nums,k)
+res = sol.subarraySum(nums1,k1)
 print(res)

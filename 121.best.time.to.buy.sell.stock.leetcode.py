@@ -102,7 +102,7 @@ class Solution:
                     
         return max_profit_no_stock
           
-    def maxProfit(self, prices: List[int]) -> int:
+    def maxProfitOld(self, prices: List[int]) -> int:
 
         k = 2
         in_hand = 2
@@ -138,10 +138,42 @@ class Solution:
                     
         return dp[days-1][k-1][0] if k < days/2 else dp[days-1][days-1][0]
 
+    def maxProfit(self, prices: List[int]) -> int:
+
+        SELL = 0
+        BUY = 1
+        K = 1
+
+        profits = [ [ [0,0] for _ in range(len(prices))]  for _ in range(2)]
         
+        profits[SELL][0][0] = -math.inf
+        profits[BUY][0][0] = 0 - prices[0]
+
+
+        for day in range(1,len(prices)):
+
+            # maxProfit by selling or not in i day
+            if  profits[BUY][day-1][0] + prices[day] > profits[SELL][day-1][0]: # If sell is the max option:
+
+                profits[SELL][day][0] =  profits[BUY][day-1][0] + prices[day]
+                profits[SELL][day][1] += 1
+   
+            else:    
+                profits[SELL][day] = profits[SELL][day-1]
+
+
+            # maxProfit by buying or not in i day
+
+            if  profits[SELL][day-1][1] < K and profits[SELL][day-1][0] - prices[day] > profits[BUY][day-1][0]:
+              profits[BUY][day] = profits[SELL][day-1][0] - prices[day]
+            else:
+                profits[BUY][day] = profits[BUY][day-1]    
+
+        return  profits[SELL][-1][0]  if  profits[SELL][-1][0] > 0 else 0
 
 
 sol = Solution()
-prices = [1]
+prices1 = [1]
+prices  = [7,1,5,3,6,4]
 res = sol.maxProfit(prices)
 print(res)

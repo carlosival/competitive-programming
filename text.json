@@ -1,0 +1,154 @@
+{
+    "result": [
+        {
+            "id": "7d25bfa8ddeff8e46a7cbc6c2f3df661",
+            "name": "prorecruiter.ai",
+            "type": "A",
+            "content": "152.42.130.80",
+            "proxiable": true,
+            "proxied": true,
+            "ttl": 1,
+            "settings": {},
+            "meta": {},
+            "comment": null,
+            "tags": [],
+            "created_on": "2024-08-17T17:57:30.293039Z",
+            "modified_on": "2024-08-17T17:58:41.60185Z"
+        },
+        {
+            "id": "80360ee4d28322d962981a152d4cf41f",
+            "name": "www.prorecruiter.ai",
+            "type": "A",
+            "content": "152.42.130.80",
+            "proxiable": true,
+            "proxied": true,
+            "ttl": 1,
+            "settings": {},
+            "meta": {},
+            "comment": null,
+            "tags": [],
+            "created_on": "2024-08-17T17:57:30.299602Z",
+            "modified_on": "2024-08-17T17:57:30.299602Z"
+        },
+        {
+            "id": "1d174fbc9018814b1dff5a3abc5d1d14",
+            "name": "prorecruiter.ai",
+            "type": "MX",
+            "content": "route3.mx.cloudflare.net",
+            "priority": 68,
+            "proxiable": false,
+            "proxied": false,
+            "ttl": 1,
+            "settings": {},
+            "meta": {
+                "email_routing": true,
+                "read_only": true
+            },
+            "comment": null,
+            "tags": [],
+            "created_on": "2024-08-18T08:21:27.032366Z",
+            "modified_on": "2024-08-18T08:21:27.032366Z"
+        },
+        {
+            "id": "87f78749cba95544c8fc66897f383cb6",
+            "name": "prorecruiter.ai",
+            "type": "MX",
+            "content": "route2.mx.cloudflare.net",
+            "priority": 64,
+            "proxiable": false,
+            "proxied": false,
+            "ttl": 1,
+            "settings": {},
+            "meta": {
+                "email_routing": true,
+                "read_only": true
+            },
+            "comment": null,
+            "tags": [],
+            "created_on": "2024-08-18T08:21:27.026924Z",
+            "modified_on": "2024-08-18T08:21:27.026924Z"
+        },
+        {
+            "id": "1aef7157f289167ee26b5ef00f6521c4",
+            "name": "prorecruiter.ai",
+            "type": "MX",
+            "content": "route1.mx.cloudflare.net",
+            "priority": 60,
+            "proxiable": false,
+            "proxied": false,
+            "ttl": 1,
+            "settings": {},
+            "meta": {
+                "email_routing": true,
+                "read_only": true
+            },
+            "comment": null,
+            "tags": [],
+            "created_on": "2024-08-18T08:21:27.019943Z",
+            "modified_on": "2024-08-18T08:21:27.019943Z"
+        },
+        {
+            "id": "3b9f24e7e3f1fecd364d005a06b73e5a",
+            "name": "cf2024-1._domainkey.prorecruiter.ai",
+            "type": "TXT",
+            "content": "\"v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiweykoi+o48IOGuP7GR3X0MOExCUDY/BCRHoWBnh3rChl7WhdyCxW3jgq1daEjPPqoi7sJvdg5hEQVsgVRQP4DcnQDVjGMbASQtrY4WmB1VebF+RPJB2ECPsEDTpeiI5ZyUAwJaVX7r6bznU67g7LvFq35yIo4sdlmtZGV+i0H4cpYH9+3JJ78k\" \"m4KXwaf9xUJCWF6nxeD+qG6Fyruw1Qlbds2r85U9dkNDVAS3gioCvELryh1TxKGiVTkg4wqHTyHfWsp7KD3WQHYJn0RyfJJu6YEmL77zonn7p2SRMvTMP3ZEXibnC9gz3nnhR6wcYL8Q7zXypKTMD58bTixDSJwIDAQAB\"",
+            "proxiable": false,
+            "proxied": false,
+            "ttl": 1,
+            "settings": {},
+            "meta": {
+                "email_routing": true,
+                "read_only": true
+            },
+            "comment": null,
+            "tags": [],
+            "created_on": "2025-01-31T21:58:38.188351Z",
+            "modified_on": "2025-01-31T21:58:38.188351Z"
+        },
+        {
+            "id": "5c5eaebc96e4c8816b63da7ecfe80fe3",
+            "name": "prorecruiter.ai",
+            "type": "TXT",
+            "content": "\"v=spf1 include:_spf.mx.cloudflare.net ~all\"",
+            "proxiable": false,
+            "proxied": false,
+            "ttl": 1,
+            "settings": {},
+            "meta": {},
+            "comment": null,
+            "tags": [],
+            "created_on": "2024-08-18T08:21:27.038522Z",
+            "modified_on": "2024-08-18T08:21:27.038522Z"
+        }
+    ],
+    "success": true,
+    "errors": [],
+    "messages": [],
+    "result_info": {
+        "page": 1,
+        "per_page": 100,
+        "count": 7,
+        "total_count": 7,
+        "total_pages": 1
+    }
+}
+
+
+ZONE_ID="dbe3c018b4f9e113bde886874468e452"
+DNS_RECORD_ID1="80360ee4d28322d962981a152d4cf41f"
+DNS_RECORD_ID2="7d25bfa8ddeff8e46a7cbc6c2f3df661"
+API_TOKEN="yLiofi-cx6e2L43pG8DAkza52pxATIspyVGB5CO9"
+SUBDOMAIN1="www.prorecruiter.ai"
+SUBDOMAIN2="prorecruiter.ai"
+
+IP=$(curl -s https://api.ipify.org)
+
+curl -X PUT "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/dns_records/$DNS_RECORD_ID1" \
+  -H "Authorization: Bearer $API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"type":"A","name":"'$SUBDOMAIN1'","content":"'$IP'","ttl":1,"proxied":false}'      
+
+curl -X PUT "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/dns_records/$DNS_RECORD_ID2" \
+  -H "Authorization: Bearer $API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"type":"A","name":"'$SUBDOMAIN2'","content":"'$IP'","ttl":1,"proxied":false}'
