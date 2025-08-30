@@ -64,56 +64,34 @@ class KMP:
             
             return  lps
     
-    def lps(self, pattern: str) -> List: # This implementation is zero index base
-        lps = [0 for _ in range( len(pattern) )]
 
-        idx = 1
-        prev_idx = 0  
+    def lps(self, s):
+
+        lps = [0] * len(s)
+
+        i = 1
+        lenght = 0 # Longest Prefix_Suffix Lenght up to i
+
+        while i < len(s):
+
+            if s[i] == s[lenght]:
+
+                lenght+=1    
+                lps[i] = lenght
+                i+=1
             
-        while(idx < len(pattern)):
-            
-            
-            if pattern[idx]  == pattern[prev_idx]: # The end of a prefix at prev_idx match with the begin of suffix at idx 
-                lps[idx] = prev_idx + 1 # Because is a zero base index
-                # let see if there is a bigger longer prefix suffix that match
-                prev_idx +=1
-                idx+=1
-            elif prev_idx == 0:
-                lps[idx] = 0  
-                idx += 1
-            else:
-                prev_idx = lps[prev_idx -1]  # Backtract to see if there another prefix that ends at prev_idx' previous to resume the match  
-                
-        return  lps                
+            elif lenght == 0:
 
-    def lps_r(self, pattern:str) -> List:
-        
-        n = len(pattern)
-        lps = [0] * n
-
-        beggin_sufix = 1
-        end_prefix = 0
-  
-        while(beggin_sufix < n):
-             
-            if pattern[end_prefix] == pattern[beggin_sufix]:
-
-                lps[beggin_sufix] = end_prefix + 1
-                
-                beggin_sufix+=1
-                end_prefix+=1 
-
-            elif end_prefix == 0:
-                lps[beggin_sufix] = 0
-                beggin_sufix+=1
+                lps[i] = lenght
+                i+=1
             
             else:
-                end_prefix = lps[end_prefix - 1]  
-               
+
+                lenght = lps[lenght -1]
 
         return lps
 
-
+    
     def kmp(self, word, pattern):
         
         lps = self.lps(pattern)

@@ -1,6 +1,62 @@
 from typing import List
 
+
 class Solution:
+
+    def kmp(self, s, p):
+
+            lps = self.lps(p)
+            j = 0
+            i = 0
+            
+            while i < len(s):
+
+                if s[i] == p[j]:
+                    i+=1
+                    j+=1
+                    if j == len(p):
+                        return i - j
+                    
+                elif j == 0:
+                    
+                    i+=1
+
+                else:
+                    j = lps[j-1]    
+
+            return -1
+
+    def lps(self,pattern):
+
+            n = len(pattern)      
+            lps = [0] * n # Longest Prefix  that is a Suffix ending at i
+            i = 1
+            j = 0
+            while i < n:
+
+                if pattern[i] == pattern[j]:
+
+                    lps[i] = j + 1
+                    i+=1
+                    j+=1
+                
+                elif j == 0:
+                    lps[i] = 0
+                    i+=1
+                else:
+
+                    j = lps[j-1]
+            
+            return lps
+
+    def strStr(self, haystack: str, needle: str) -> int:
+
+
+        return self.kmp( haystack, needle)
+
+
+
+class Solution1:
     def lps(self, pattern: str) -> List: 
         lps = [0 for _ in range( len(pattern) )]
 
@@ -54,7 +110,7 @@ class Solution:
 sol = Solution()
 
 
-haystack = "mississippi"
-needle = "issip"
+haystack = "leetcode"
+needle = "leeto"
 
 res = sol.strStr(haystack,needle)
