@@ -1,4 +1,4 @@
-import {BinaryTree} from './Tree/BinaryTree.js'
+import {BinaryTree} from '../Tree/BinaryTree.js'
 
 /**
  * Definition for a binary tree node.

@@ -13,6 +13,7 @@ class GCD:
         else:
             remainder = dividend % divisor 
             return self.gcdEcludianRecursive(remainder,divisor)
+    
     # Will return the coeficient
     def gcdEcludianExtendesRecursive(elf,num1,num2):
         NotImplementedError() 

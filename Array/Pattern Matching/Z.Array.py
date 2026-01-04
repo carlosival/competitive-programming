@@ -18,7 +18,7 @@ class ZArray:
 
     def z_array(self, s:str) -> List[int]:
         n = len(s)
-        z = [0] * n    # track Longest substring of s starting in k that is also a prefix
+        z = [0] * n    # track Longest substring of s starting at k that is also a prefix
         
         # Z Box Track rightmost substrig that is also a prefix
         left = 0 

@@ -2,7 +2,7 @@
   
  
  
-import { ListNode } from "./LinkedList/LinkedList.js";
+import { ListNode } from "../LinkedList/LinkedList.js";
 
 /**
  * @param {ListNode} head

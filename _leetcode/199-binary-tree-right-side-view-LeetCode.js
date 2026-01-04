@@ -1,5 +1,5 @@
-import { Queue } from "./Queue/Queue.js";
-import { BinaryTree } from "./Tree/BinaryTree.js";
+import { Queue } from "../Queue/Queue.js";
+import { BinaryTree } from "../Tree/BinaryTree.js";
 /**
  * Definition for a binary tree node.
  * function TreeNode(val, left, right) {
